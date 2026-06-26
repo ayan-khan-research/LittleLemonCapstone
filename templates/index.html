@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Lemon | Chicago</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <span class="wordmark">Little Lemon</span>
+            <nav>
+                <a href="#menu">Menu</a>
+                <a href="#booking">Reserve a table</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <p class="eyebrow">Chicago, Illinois</p>
+                <h1>Little Lemon</h1>
+                <p class="tagline">A family-owned Mediterranean kitchen, serving traditional
+                    recipes with a modern twist since day one.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <div class="wrap">
+            <h2>This week's menu</h2>
+            {% if menu_items %}
+                <ul class="menu-list">
+                {% for item in menu_items %}
+                    <li class="menu-row {% if item.featured %}is-featured{% endif %}">
+                        <span class="menu-title">{{ item.title }}</span>
+                        <span class="menu-price">${{ item.price }}</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty">No menu items yet &mdash; add some from the Django admin
+                    or via <code>POST /api/menu/</code>.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section id="booking" class="booking">
+        <div class="wrap">
+            <h2>Reserve a table</h2>
+            <p>Bookings are handled through the API &mdash; test
+                <code>POST /api/bookings/</code> with an auth token to reserve a slot.</p>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="wrap">&copy; Little Lemon Capstone Project</div>
+    </footer>
+</body>
+</html>
